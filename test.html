@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Sistema de Registro de Grúas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-truck"></i> Grúas España - Test
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">
+                    <i class="bi bi-house"></i> Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-5">
+                    <i class="bi bi-gear-fill"></i> Sistema de Pruebas
+                </h1>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-list-check"></i> Verificación de Componentes
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="testResults">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Verificando...</span>
+                                </div>
+                                <p class="mt-3">Verificando sistema de registro...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-credit-card"></i> Test de Pago
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" onclick="testPaymentModal()">
+                            <i class="bi bi-credit-card"></i> Probar Modal de Pago
+                        </button>
+                        <button class="btn btn-secondary" onclick="testCardFormatting()">
+                            <i class="bi bi-123"></i> Probar Formateo de Tarjeta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-geo-alt"></i> Test de Municipios
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="testProvince" class="form-label">Provincia:</label>
+                                <select class="form-select" id="testProvince" onchange="testMunicipalityLoad()">
+                                    <option value="">Selecciona provincia...</option>
+                                    <option value="Madrid">Madrid</option>
+                                    <option value="Barcelona">Barcelona</option>
+                                    <option value="Valencia">Valencia</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="testMunicipality" class="form-label">Municipio:</label>
+                                <select class="form-select" id="testMunicipality" disabled>
+                                    <option value="">Primero selecciona provincia</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="bi bi-bug"></i> Consola de Errores
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="consoleOutput" style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; max-height: 200px; overflow-y: auto;">
+                            <small>Esperando acciones...</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Función para mostrar mensajes en la consola
+        function logToConsole(message, type = 'info') {
+            const console = document.getElementById('consoleOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'blue';
+            console.innerHTML += `<div style="color: ${color}; margin-bottom: 5px;">[${timestamp}] ${message}</div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        // Verificar componentes al cargar
+        window.onload = function() {
+            logToConsole('Iniciando verificación del sistema...', 'info');
+            
+            setTimeout(() => {
+                const results = [];
+                
+                // Verificar elementos del DOM
+                const elements = {
+                    'registerProvince': document.getElementById('registerProvince'),
+                    'registerTown': document.getElementById('registerTown'),
+                    'registerBtn': document.getElementById('registerBtn'),
+                    'paymentModal': document.getElementById('paymentModal')
+                };
+                
+                Object.keys(elements).forEach(id => {
+                    if (elements[id]) {
+                        results.push(`✅ ${id}: Encontrado`);
+                        logToConsole(`${id}: Encontrado`, 'success');
+                    } else {
+                        results.push(`❌ ${id}: No encontrado`);
+                        logToConsole(`${id}: No encontrado`, 'error');
+                    }
+                });
+                
+                // Verificar funciones
+                const functions = {
+                    'handleRegistration': typeof handleRegistration,
+                    'initializeMunicipalityLoader': typeof initializeMunicipalityLoader,
+                    'showPaymentModal': typeof showPaymentModal,
+                    'processPayment': typeof processPayment
+                };
+                
+                Object.keys(functions).forEach(func => {
+                    if (functions[func] === 'function') {
+                        results.push(`✅ ${func}: Función disponible`);
+                        logToConsole(`${func}: Función disponible`, 'success');
+                    } else {
+                        results.push(`❌ ${func}: No disponible`);
+                        logToConsole(`${func}: No disponible`, 'error');
+                    }
+                });
+                
+                // Mostrar resultados
+                const resultsDiv = document.getElementById('testResults');
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-info">
+                        <h6>Resultados de la verificación:</h6>
+                        <ul class="mb-0">
+                            ${results.map(result => `<li>${result}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                logToConsole('Verificación completada', 'success');
+                
+            }, 1000);
+        };
+
+        // Test de carga de municipios
+        async function testMunicipalityLoad() {
+            const province = document.getElementById('testProvince').value;
+            const municipalitySelect = document.getElementById('testMunicipality');
+            
+            if (!province) {
+                municipalitySelect.innerHTML = '<option value="">Primero selecciona provincia</option>';
+                municipalitySelect.disabled = true;
+                return;
+            }
+            
+            logToConsole(`Cargando municipios para ${province}...`, 'info');
+            municipalitySelect.innerHTML = '<option value="">Cargando...</option>';
+            municipalitySelect.disabled = true;
+            
+            try {
+                const municipalities = await loadMunicipalitiesForProvince(province);
+                
+                if (municipalities.length > 0) {
+                    let options = '<option value="">Selecciona municipio</option>';
+                    municipalities.forEach(municipality => {
+                        options += `<option value="${municipality.municipality_name}">${municipality.municipality_name}</option>`;
+                    });
+                    municipalitySelect.innerHTML = options;
+                    municipalitySelect.disabled = false;
+                    logToConsole(`✅ Cargados ${municipalities.length} municipios`, 'success');
+                } else {
+                    municipalitySelect.innerHTML = '<option value="">No hay municipios</option>';
+                    municipalitySelect.disabled = true;
+                    logToConsole('⚠️ No se encontraron municipios', 'error');
+                }
+            } catch (error) {
+                logToConsole(`❌ Error: ${error.message}`, 'error');
+                municipalitySelect.innerHTML = '<option value="">Error al cargar</option>';
+                municipalitySelect.disabled = true;
+            }
+        }
+
+        // Test del modal de pago
+        function testPaymentModal() {
+            logToConsole('Abriendo modal de pago...', 'info');
+            
+            const testFormData = {
+                companyName: 'Grúas Test S.L.',
+                contactName: 'Juan Pérez',
+                phone: '600123456',
+                email: 'test@gruas.com',
+                province: 'Madrid',
+                town: 'Madrid',
+                craneTypes: ['grua_movil'],
+                services: ['24h'],
+                registrationDate: new Date().toISOString(),
+                planType: 'basic',
+                monthlyPrice: 1
+            };
+            
+            showPaymentModal(testFormData);
+            logToConsole('Modal de pago abierto', 'success');
+        }
+
+        // Test del formateo de tarjeta
+        function testCardFormatting() {
+            logToConsole('Probando formateo de tarjeta...', 'info');
+            
+            // Crear inputs de prueba
+            const testDiv = document.createElement('div');
+            testDiv.className = 'mt-3';
+            testDiv.innerHTML = `
+                <div class="mb-2">
+                    <label>Test Número de Tarjeta:</label>
+                    <input type="text" class="form-control" id="testCardNumber" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="mb-2">
+                    <label>Test Fecha Exp:</label>
+                    <input type="text" class="form-control" id="testCardExpiry" placeholder="MM/AA">
+                </div>
+            `;
+            
+            const body = document.querySelector('.card-body');
+            body.appendChild(testDiv);
+            
+            // Aplicar formateo
+            const testCardNumber = document.getElementById('testCardNumber');
+            const testCardExpiry = document.getElementById('testCardExpiry');
+            
+            if (testCardNumber) {
+                testCardNumber.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s/g, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    e.target.value = formattedValue;
+                    logToConsole(`Tarjeta formateada: ${formattedValue}`, 'info');
+                });
+            }
+            
+            if (testCardExpiry) {
+                testCardExpiry.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                    logToConsole(`Fecha formateada: ${value}`, 'info');
+                });
+            }
+            
+            logToConsole('Formateo configurado. Prueba escribiendo en los campos.', 'success');
+        }
+    </script>
+</body>
+</html>

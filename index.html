@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda de Grúas en España</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <header class="bg-primary text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-0">
+                        <i class="bi bi-truck"></i> Búsqueda de Grúas en España
+                    </h1>
+                    <p class="mb-0">Más de 8.000 pueblos cubiertos</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-warning btn-lg btn-register" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="bi bi-building"></i> 
+                        Registra tu empresa
+                        <br>
+                        <small>1€ al mes</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <!-- Search Form -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-search"></i> Buscar grúas
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Pueblo o provincia</label>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Ej: Madrid, Barcelona, Valencia...">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Provincia</label>
+                                <select class="form-select" id="provinceSelect">
+                                    <option value="">Todas las provincias</option>
+                                    <option value="Álava">Álava</option>
+                                    <option value="Albacete">Albacete</option>
+                                    <option value="Alicante">Alicante</option>
+                                    <option value="Almería">Almería</option>
+                                    <option value="Asturias">Asturias</option>
+                                    <option value="Ávila">Ávila</option>
+                                    <option value="Badajoz">Badajoz</option>
+                                    <option value="Barcelona">Barcelona</option>
+                                    <option value="Burgos">Burgos</option>
+                                    <option value="Cáceres">Cáceres</option>
+                                    <option value="Cádiz">Cádiz</option>
+                                    <option value="Cantabria">Cantabria</option>
+                                    <option value="Castellón">Castellón</option>
+                                    <option value="Ceuta">Ceuta</option>
+                                    <option value="Ciudad Real">Ciudad Real</option>
+                                    <option value="Córdoba">Córdoba</option>
+                                    <option value="Cuenca">Cuenca</option>
+                                    <option value="Gerona">Gerona</option>
+                                    <option value="Granada">Granada</option>
+                                    <option value="Guadalajara">Guadalajara</option>
+                                    <option value="Guipúzcoa">Guipúzcoa</option>
+                                    <option value="Huelva">Huelva</option>
+                                    <option value="Huesca">Huesca</option>
+                                    <option value="Islas Baleares">Islas Baleares</option>
+                                    <option value="Jaén">Jaén</option>
+                                    <option value="La Coruña">La Coruña</option>
+                                    <option value="La Rioja">La Rioja</option>
+                                    <option value="Las Palmas">Las Palmas</option>
+                                    <option value="León">León</option>
+                                    <option value="Lérida">Lérida</option>
+                                    <option value="Lugo">Lugo</option>
+                                    <option value="Madrid">Madrid</option>
+                                    <option value="Málaga">Málaga</option>
+                                    <option value="Melilla">Melilla</option>
+                                    <option value="Murcia">Murcia</option>
+                                    <option value="Navarra">Navarra</option>
+                                    <option value="Orense">Orense</option>
+                                    <option value="Palencia">Palencia</option>
+                                    <option value="Pontevedra">Pontevedra</option>
+                                    <option value="Salamanca">Salamanca</option>
+                                    <option value="Santa Cruz de Tenerife">Santa Cruz de Tenerife</option>
+                                    <option value="Segovia">Segovia</option>
+                                    <option value="Sevilla">Sevilla</option>
+                                    <option value="Soria">Soria</option>
+                                    <option value="Tarragona">Tarragona</option>
+                                    <option value="Teruel">Teruel</option>
+                                    <option value="Toledo">Toledo</option>
+                                    <option value="Valencia">Valencia</option>
+                                    <option value="Valladolid">Valladolid</option>
+                                    <option value="Vizcaya">Vizcaya</option>
+                                    <option value="Zamora">Zamora</option>
+                                    <option value="Zaragoza">Zaragoza</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="craneTypeSelect" class="form-label">Tipo de grúa:</label>
+                                <select class="form-select" id="craneTypeSelect">
+                                    <option value="">Todos los tipos</option>
+                                    <option value="grua_movil">Grúa móvil</option>
+                                    <option value="grua_torre">Grúa torre</option>
+                                    <option value="grua_camion">Grúa camión</option>
+                                    <option value="grua_plegable">Grúa plegable</option>
+                                    <option value="grua_articulada">Grúa articulada</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search"></i> Buscar Grúas
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="clearBtn">
+                                    <i class="bi bi-x-circle"></i> Limpiar Filtros
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Estadísticas</h6>
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="h4 mb-0 text-primary" id="totalCranes">0</div>
+                                    <small class="text-muted">Grúas registradas</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="h4 mb-0 text-success" id="totalTowns">0</div>
+                                    <small class="text-muted">Pueblos cubiertos</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>Resultados de la búsqueda</h4>
+                    <div class="d-flex align-items-center">
+                        <span class="text-muted me-3">Ordenar por:</span>
+                        <select class="form-select form-select-sm" id="sortSelect" style="width: auto;">
+                            <option value="name">Nombre</option>
+                            <option value="province">Provincia</option>
+                            <option value="rating">Valoración</option>
+                            <option value="distance">Distancia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="loadingSpinner" class="text-center py-5 d-none">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Buscando grúas en tu zona...</p>
+                </div>
+
+                <div id="resultsContainer">
+                    <div class="alert alert-info text-center" id="initialMessage">
+                        <i class="bi bi-info-circle"></i> Introduce una localización para comenzar la búsqueda de grúas.
+                    </div>
+                </div>
+
+                <nav aria-label="Paginación" class="mt-4 d-none" id="paginationNav">
+                    <ul class="pagination justify-content-center" id="paginationContainer">
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Búsqueda de Grúas España</h5>
+                    <p class="mb-0">Encuentra servicios de grúas en toda España de forma rápida y sencilla.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2024 - Todos los derechos reservados</p>
+                    <small class="text-muted">Datos actualizados diariamente</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Registro de Empresa -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="bi bi-building"></i> Registro de Empresa - Grúas
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <form id="registerForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="companyName" class="form-label">Nombre de la Empresa *</label>
+                                        <input type="text" class="form-control" id="companyName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="contactName" class="form-label">Persona de Contacto *</label>
+                                        <input type="text" class="form-control" id="contactName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="registerPhone" class="form-label">Teléfono *</label>
+                                        <input type="tel" class="form-control" id="registerPhone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="registerEmail" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="registerEmail" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="registerProvince" class="form-label">Provincia *</label>
+                                        <select class="form-select" id="registerProvince" required>
+                                            <option value="">Selecciona provincia</option>
+                                            <option value="Álava">Álava</option>
+                                            <option value="Albacete">Albacete</option>
+                                            <option value="Alicante">Alicante</option>
+                                            <option value="Almería">Almería</option>
+                                            <option value="Asturias">Asturias</option>
+                                            <option value="Ávila">Ávila</option>
+                                            <option value="Badajoz">Badajoz</option>
+                                            <option value="Barcelona">Barcelona</option>
+                                            <option value="Burgos">Burgos</option>
+                                            <option value="Cáceres">Cáceres</option>
+                                            <option value="Cádiz">Cádiz</option>
+                                            <option value="Cantabria">Cantabria</option>
+                                            <option value="Castellón">Castellón</option>
+                                            <option value="Ceuta">Ceuta</option>
+                                            <option value="Ciudad Real">Ciudad Real</option>
+                                            <option value="Córdoba">Córdoba</option>
+                                            <option value="Cuenca">Cuenca</option>
+                                            <option value="Gerona">Gerona</option>
+                                            <option value="Granada">Granada</option>
+                                            <option value="Guadalajara">Guadalajara</option>
+                                            <option value="Guipúzcoa">Guipúzcoa</option>
+                                            <option value="Huelva">Huelva</option>
+                                            <option value="Huesca">Huesca</option>
+                                            <option value="Islas Baleares">Islas Baleares</option>
+                                            <option value="Jaén">Jaén</option>
+                                            <option value="La Coruña">La Coruña</option>
+                                            <option value="La Rioja">La Rioja</option>
+                                            <option value="Las Palmas">Las Palmas</option>
+                                            <option value="León">León</option>
+                                            <option value="Lérida">Lérida</option>
+                                            <option value="Lugo">Lugo</option>
+                                            <option value="Madrid">Madrid</option>
+                                            <option value="Málaga">Málaga</option>
+                                            <option value="Melilla">Melilla</option>
+                                            <option value="Murcia">Murcia</option>
+                                            <option value="Navarra">Navarra</option>
+                                            <option value="Orense">Orense</option>
+                                            <option value="Palencia">Palencia</option>
+                                            <option value="Pontevedra">Pontevedra</option>
+                                            <option value="Salamanca">Salamanca</option>
+                                            <option value="Santa Cruz de Tenerife">Santa Cruz de Tenerife</option>
+                                            <option value="Segovia">Segovia</option>
+                                            <option value="Sevilla">Sevilla</option>
+                                            <option value="Soria">Soria</option>
+                                            <option value="Tarragona">Tarragona</option>
+                                            <option value="Teruel">Teruel</option>
+                                            <option value="Toledo">Toledo</option>
+                                            <option value="Valencia">Valencia</option>
+                                            <option value="Valladolid">Valladolid</option>
+                                            <option value="Vizcaya">Vizcaya</option>
+                                            <option value="Zamora">Zamora</option>
+                                            <option value="Zaragoza">Zaragoza</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="registerTown" class="form-label">Pueblo/Localidad *</label>
+                                        <div class="input-group">
+                                            <select class="form-select" id="registerTown" required disabled>
+                                                <option value="">Primero selecciona una provincia</option>
+                                            </select>
+                                            <button type="button" class="btn btn-outline-secondary" id="manualTownBtn" style="display: none;" title="Escribir municipio manualmente">
+                                                <i class="bi bi-pencil"></i> Manual
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">
+                                            <i class="bi bi-info-circle"></i> 
+                                            Si tu pueblo no aparece en la lista, usa el botón "Manual" o selecciona "Escribir municipio manualmente"
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="craneTypes" class="form-label">Tipos de Grúas *</label>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="grua_movil" id="gruaMovil">
+                                                <label class="form-check-label" for="gruaMovil">Grúa móvil</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="grua_torre" id="gruaTorre">
+                                                <label class="form-check-label" for="gruaTorre">Grúa torre</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="grua_camion" id="gruaCamion">
+                                                <label class="form-check-label" for="gruaCamion">Grúa camión</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="grua_plegable" id="gruaPlegable">
+                                                <label class="form-check-label" for="gruaPlegable">Grúa plegable</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="grua_articulada" id="gruaArticulada">
+                                                <label class="form-check-label" for="gruaArticulada">Grúa articulada</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="services" class="form-label">Servicios Ofrecidos</label>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="24h" id="service24h">
+                                                <label class="form-check-label" for="service24h">Servicio 24 horas</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="urgencias" id="urgencias">
+                                                <label class="form-check-label" for="urgencias">Urgencias</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="transporte" id="transporte">
+                                                <label class="form-check-label" for="transporte">Transporte</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="alquiler" id="alquiler">
+                                                <label class="form-check-label" for="alquiler">Alquiler</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Información de pago -->
+                                <div class="alert alert-info mb-3">
+                                    <h6><i class="bi bi-info-circle"></i> Plan de Suscripción</h6>
+                                    <p class="mb-0">1€ al mes - Sin permanencia mínima</p>
+                                    <small class="text-muted">Se te redirigirá al pago tras completar el registro</small>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="bg-light p-4 rounded-3">
+                                <h6 class="text-primary mb-3">
+                                    <i class="bi bi-star-fill text-warning"></i> Plan de 1€ al mes
+                                </h6>
+                                <ul class="list-unstyled small">
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Publicación durante 30 días</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Acceso al panel de control</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Estadísticas de visitas</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Modificación de datos</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Soporte técnico</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Renovación automática</li>
+                                </ul>
+                                <div class="text-center mt-3">
+                                    <span class="badge bg-danger fs-6">¡Oferta especial!</span>
+                                </div>
+                                
+                                <!-- Información de pagos -->
+                                <div class="mt-4 p-3 bg-white rounded border">
+                                    <h6 class="text-dark mb-2">
+                                        <i class="bi bi-credit-card text-primary"></i> Métodos de Pago
+                                    </h6>
+                                    <small class="text-muted">
+                                        Aceptamos: <strong>Transferencia bancaria</strong>, <strong>Tarjeta de crédito</strong>, <strong>PayPal</strong>
+                                    </small>
+                                    <div class="mt-2">
+                                        <span class="badge bg-secondary">Cuenta: ES69 1234 5678 9012 3456 7890</span>
+                                    </div>
+                                    <div class="mt-1">
+                                        <small class="text-muted">Pago mensual - Sin permanencia</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </button>
+                    <button type="button" class="btn btn-danger" id="registerBtn">
+                        <i class="bi bi-credit-card"></i> Registrarme por 1€/mes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pago -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="paymentModalLabel">
+                        <i class="bi bi-credit-card"></i> Procesar Pago
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="mb-0">Resumen de Suscripción</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div id="paymentCompanyInfo" class="mb-3">
+                                        <strong>Empresa:</strong> <span id="paymentCompanyName">-</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span>Plan Básico</span>
+                                        <strong>1€/mes</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span>Cargo mensual</span>
+                                        <span class="text-muted">Renovable</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <strong>Total</strong>
+                                        <strong class="text-primary">1€</strong>
+                                    </div>
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="bi bi-info-circle"></i> Sin permanencia mínima
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <form id="paymentForm">
+                                <h6 class="mb-3">Método de Pago</h6>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Método de Pago</label>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="paymentMethod" id="paymentCard" value="card" checked>
+                                                <label class="form-check-label" for="paymentCard">
+                                                    <i class="bi bi-credit-card"></i> Tarjeta
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="paymentMethod" id="paymentPayPal" value="paypal">
+                                                <label class="form-check-label" for="paymentPayPal">
+                                                    <i class="bi bi-paypal"></i> PayPal
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="paymentMethod" id="paymentTransfer" value="transfer">
+                                                <label class="form-check-label" for="paymentTransfer">
+                                                    <i class="bi bi-bank"></i> Transferencia
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sección de Tarjeta de Crédito -->
+                                <div id="cardSection">
+                                    <div class="mb-3">
+                                        <label for="cardNumber" class="form-label">Número de Tarjeta *</label>
+                                        <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        <div class="form-text">Aceptamos Visa, Mastercard y American Express</div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="cardExpiry" class="form-label">Fecha de Expiración *</label>
+                                            <input type="text" class="form-control" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="cardCvv" class="form-label">CVV *</label>
+                                            <input type="text" class="form-control" id="cardCvv" placeholder="123" maxlength="4">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="cardholderName" class="form-label">Nombre del Titular *</label>
+                                        <input type="text" class="form-control" id="cardholderName" placeholder="Como aparece en la tarjeta">
+                                    </div>
+                                </div>
+
+                                <!-- Sección de PayPal -->
+                                <div id="paypalSection" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle"></i> Serás redirigido a PayPal para completar el pago.
+                                    </div>
+                                </div>
+
+                                <!-- Sección de Transferencia -->
+                                <div id="transferSection" style="display: none;">
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-info-circle"></i> Los datos bancarios para la transferencia se mostrarán al confirmar.
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success" id="confirmPaymentBtn">
+                        <i class="bi bi-check-circle"></i> Confirmar Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+<script src="js/factura.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Suscripciones</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #dc3545 100%);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 2px solid #dc3545;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.1);
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        .subscription-row {
+            border-left: 4px solid #dc3545;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .payment-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .monthly-income {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .income-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-0"><i class="bi bi-cash-stack"></i> Panel de Administración</h1>
+                    <p class="mb-0">Gestión de Suscripciones y Pagos</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="d-flex flex-column align-items-end">
+                        <span class="badge bg-light text-dark fs-6 mb-2">Panel de Control</span>
+                        <a href="index.html" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-arrow-left"></i> Volver a la Web
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <!-- Resumen de Ingresos Mensuales -->
+        <div class="monthly-income">
+            <h3><i class="bi bi-calendar-month"></i> Ingresos del Mes</h3>
+            <div class="income-amount" id="monthlyIncome">€0.00</div>
+            <p class="mb-0">En suscripciones activas</p>
+        </div>
+
+        <!-- Estadísticas Generales -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="totalSubscriptions">0</div>
+                    <h6>Total Suscripciones</h6>
+                    <small class="text-muted">Activas y pendientes</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number text-success" id="activeSubscriptions">0</div>
+                    <h6>Suscripciones Activas</h6>
+                    <small class="text-muted">Pagadas y vigentes</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number text-warning" id="pendingPayments">0</div>
+                    <h6>Pagos Pendientes</h6>
+                    <small class="text-muted">Necesitan atención</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number text-info" id="totalProvinces">0</div>
+                    <h6>Provincias Cubiertas</h6>
+                    <small class="text-muted">En toda España</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros de Búsqueda -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtros de Búsqueda</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="filterProvince" class="form-label">Provincia</label>
+                        <select class="form-select" id="filterProvince">
+                            <option value="">Todas las provincias</option>
+                            <option value="Madrid">Madrid</option>
+                            <option value="Barcelona">Barcelona</option>
+                            <option value="Valencia">Valencia</option>
+                            <option value="Sevilla">Sevilla</option>
+                            <option value="Zaragoza">Zaragoza</option>
+                            <option value="Málaga">Málaga</option>
+                            <option value="Murcia">Murcia</option>
+                            <option value="Alicante">Alicante</option>
+                            <option value="Córdoba">Córdoba</option>
+                            <option value="Valladolid">Valladolid</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="filterStatus" class="form-label">Estado de Pago</label>
+                        <select class="form-select" id="filterStatus">
+                            <option value="">Todos los estados</option>
+                            <option value="pagado">Pagado</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="filterMethod" class="form-label">Método de Pago</label>
+                        <select class="form-select" id="filterMethod">
+                            <option value="">Todos los métodos</option>
+                            <option value="tarjeta">Tarjeta</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="transferencia">Transferencia</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 text-end">
+                        <button class="btn btn-primary" onclick="filterSubscriptions()">
+                            <i class="bi bi-search"></i> Filtrar
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="clearFilters()">
+                            <i class="bi bi-x-circle"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Suscripciones -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Suscripciones Activas</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Contacto</th>
+                                <th>Provincia</th>
+                                <th>Pueblo</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Método Pago</th>
+                                <th>Estado</th>
+                                <th>Próximo Pago</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscriptionsTableBody">
+                            <!-- Las suscripciones se cargarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de Pagos -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-credit-card"></i> Métodos de Pago Disponibles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-credit-card text-primary" style="font-size: 2rem;"></i>
+                                <h6>Tarjeta</h6>
+                                <small class="text-muted">Visa, Mastercard</small>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-paypal text-info" style="font-size: 2rem;"></i>
+                                <h6>PayPal</h6>
+                                <small class="text-muted">Cuenta PayPal</small>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-bank text-warning" style="font-size: 2rem;"></i>
+                                <h6>Transferencia</h6>
+                                <small class="text-muted">Banca online</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <h6>¿Dónde recibo el dinero?</h6>
+                            <p class="text-muted mb-2">Las suscripciones se acumulan mensualmente en:</p>
+                            <div class="bg-light p-3 rounded">
+                                <strong>ES91 2100 0418 4502 0005 1332</strong><br>
+                                <small>Banco Ejemplo - Titular: Grúas España SL</small><br>
+                                <small class="text-success">Cuenta dedicada exclusivamente a suscripciones</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información Importante</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>1€/mes</strong> por suscripción activa</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>Renovación automática</strong> mensual</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>Cancelación</strong> en cualquier momento</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>Panel de control</strong> completo</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>Estadísticas</strong> de visitas</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <strong>Soporte técnico</strong> incluido</li>
+                        </ul>
+                        <hr>
+                        <div class="text-center">
+                            <span class="badge bg-success fs-6">✓ Sistema seguro y confiable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Panel de Administración</h5>
+                    <p class="mb-0">Sistema de gestión de suscripciones y pagos.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2024 - Todos los derechos reservados</p>
+                    <small class="text-muted">Versión 2.0 - Sistema de suscripciones</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

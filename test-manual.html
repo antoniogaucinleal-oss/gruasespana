@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Registro con Entrada Manual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-0"><i class="bi bi-truck"></i> Prueba de Registro</h1>
+                    <p class="mb-0 mt-2">Probando entrada manual de municipios</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-register" onclick="window.location.href='index.html'">
+                        <i class="bi bi-house"></i> Volver al inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-gear"></i> Herramientas de Prueba</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <button class="btn btn-info w-100" onclick="testRegistrationSystem()">
+                                <i class="bi bi-play-circle"></i> Probar Sistema de Registro
+                            </button>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-warning w-100" onclick="testManualInput()">
+                                <i class="bi bi-pencil"></i> Probar Entrada Manual
+                            </button>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-success w-100" onclick="testMunicipalityLoading()">
+                                <i class="bi bi-list"></i> Probar Carga de Municipios
+                            </button>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-secondary w-100" onclick="clearTestData()">
+                                <i class="bi bi-trash"></i> Limpiar Formulario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="bi bi-info-circle"></i> Instrucciones</h6>
+                    </div>
+                    <div class="card-body">
+                        <ol class="small mb-0">
+                            <li>Completa los campos obligatorios (*)</li>
+                            <li>Selecciona una provincia</li>
+                            <li>Para escribir el municipio manualmente:
+                                <ul>
+                                    <li>Usa el botón "Manual" junto al select</li>
+                                    <li>O selecciona "Escribir municipio manualmente" en el select</li>
+                                </ul>
+                            </li>
+                            <li>Selecciona al menos un tipo de grúa</li>
+                            <li>Haz clic en "Registrarme por 1€/mes"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="bi bi-building"></i> Formulario de Registro</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Copiar el formulario del modal principal -->
+                        <form id="registerForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="companyName" class="form-label">Nombre de la Empresa *</label>
+                                    <input type="text" class="form-control" id="companyName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactName" class="form-label">Persona de Contacto *</label>
+                                    <input type="text" class="form-control" id="contactName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerPhone" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="registerPhone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerEmail" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="registerEmail" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerProvince" class="form-label">Provincia *</label>
+                                    <select class="form-select" id="registerProvince" required>
+                                        <option value="">Selecciona provincia</option>
+                                        <option value="Madrid">Madrid</option>
+                                        <option value="Barcelona">Barcelona</option>
+                                        <option value="Valencia">Valencia</option>
+                                        <option value="Sevilla">Sevilla</option>
+                                        <option value="Zaragoza">Zaragoza</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerTown" class="form-label">Pueblo/Localidad *</label>
+                                    <div class="input-group">
+                                        <select class="form-select" id="registerTown" required disabled>
+                                            <option value="">Primero selecciona una provincia</option>
+                                        </select>
+                                        <button type="button" class="btn btn-outline-secondary" id="manualTownBtn" style="display: none;" title="Escribir municipio manualmente">
+                                            <i class="bi bi-pencil"></i> Manual
+                                        </button>
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle"></i> 
+                                        Si tu pueblo no aparece en la lista, usa el botón "Manual" o selecciona "Escribir municipio manualmente"
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="craneTypes" class="form-label">Tipos de Grúas *</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="grua_movil" id="gruaMovil">
+                                            <label class="form-check-label" for="gruaMovil">Grúa móvil</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="grua_torre" id="gruaTorre">
+                                            <label class="form-check-label" for="gruaTorre">Grúa torre</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="grua_camion" id="gruaCamion">
+                                            <label class="form-check-label" for="gruaCamion">Grúa camión</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="grua_plegable" id="gruaPlegable">
+                                            <label class="form-check-label" for="gruaPlegable">Grúa plegable</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="grua_articulada" id="gruaArticulada">
+                                            <label class="form-check-label" for="gruaArticulada">Grúa articulada</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="services" class="form-label">Servicios Ofrecidos</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="24h" id="service24h">
+                                            <label class="form-check-label" for="service24h">Servicio 24 horas</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="urgencias" id="urgencias">
+                                            <label class="form-check-label" for="urgencias">Urgencias</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="transporte" id="transporte">
+                                            <label class="form-check-label" for="transporte">Transporte</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="alquiler" id="alquiler">
+                                            <label class="form-check-label" for="alquiler">Alquiler</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info mb-3">
+                                <h6><i class="bi bi-info-circle"></i> Plan de Suscripción</h6>
+                                <p class="mb-0">1€ al mes - Sin permanencia mínima</p>
+                                <small class="text-muted">Se te redirigirá al pago tras completar el registro</small>
+                            </div>
+                        </form>
+
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-danger" id="registerBtn">
+                                <i class="bi bi-credit-card"></i> Registrarme por 1€/mes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consola de pruebas -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h6 class="mb-0"><i class="bi bi-terminal"></i> Consola de Pruebas</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="testConsole" style="height: 200px; overflow-y: auto; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 10px; font-family: monospace; font-size: 0.85rem;">
+                            <div class="text-muted">La consola mostrará los resultados de las pruebas...</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="clearConsole()">
+                            <i class="bi bi-trash"></i> Limpiar consola
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Prueba de Registro</h5>
+                    <p class="mb-0">Sistema de pruebas para entrada manual de municipios.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2024 - Sistema de pruebas</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        // Funciones de prueba específicas
+        function logToConsole(message, type = 'info') {
+            const console = document.getElementById('testConsole');
+            const timestamp = new Date().toLocaleTimeString();
+            const colorClass = type === 'error' ? 'text-danger' : type === 'success' ? 'text-success' : 'text-info';
+            const icon = type === 'error' ? '❌' : type === 'success' ? '✅' : 'ℹ️';
+            
+            console.innerHTML += `<div class="${colorClass}"><small>[${timestamp}] ${icon} ${message}</small></div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function testManualInput() {
+            logToConsole('Iniciando prueba de entrada manual...', 'info');
+            
+            const provinceSelect = document.getElementById('registerProvince');
+            const townSelect = document.getElementById('registerTown');
+            
+            if (!provinceSelect.value) {
+                // Seleccionar una provincia de prueba
+                provinceSelect.value = 'Madrid';
+                provinceSelect.dispatchEvent(new Event('change'));
+                logToConsole('Provincia seleccionada: Madrid', 'info');
+            }
+            
+            setTimeout(() => {
+                if (townSelect) {
+                    // Probar la opción de entrada manual
+                    const manualOption = Array.from(townSelect.options).find(option => option.value === 'manual_input');
+                    if (manualOption) {
+                        townSelect.value = 'manual_input';
+                        townSelect.dispatchEvent(new Event('change'));
+                        logToConsole('Opción de entrada manual activada', 'success');
+                        
+                        setTimeout(() => {
+                            const manualInput = document.getElementById('registerTownManual');
+                            if (manualInput) {
+                                manualInput.value = 'Pueblo de Prueba';
+                                manualInput.dispatchEvent(new Event('input'));
+                                logToConsole('Municipio manual escrito: Pueblo de Prueba', 'success');
+                            }
+                        }, 500);
+                    } else {
+                        logToConsole('❌ No se encontró la opción de entrada manual', 'error');
+                    }
+                }
+            }, 1000);
+        }
+
+        function testMunicipalityLoading() {
+            logToConsole('Probando carga de municipios...', 'info');
+            
+            const provinces = ['Madrid', 'Barcelona', 'Valencia'];
+            let index = 0;
+            
+            function testNextProvince() {
+                if (index >= provinces.length) {
+                    logToConsole('Prueba de carga completada', 'success');
+                    return;
+                }
+                
+                const province = provinces[index];
+                const provinceSelect = document.getElementById('registerProvince');
+                
+                provinceSelect.value = province;
+                provinceSelect.dispatchEvent(new Event('change'));
+                
+                logToConsole(`Cargando municipios para ${province}...`, 'info');
+                
+                setTimeout(() => {
+                    const townSelect = document.getElementById('registerTown');
+                    if (townSelect && townSelect.options.length > 1) {
+                        logToConsole(`✅ Cargados ${townSelect.options.length - 1} municipios para ${province}`, 'success');
+                    } else {
+                        logToConsole(`❌ Error al cargar municipios para ${province}`, 'error');
+                    }
+                    
+                    index++;
+                    setTimeout(testNextProvince, 500);
+                }, 1500);
+            }
+            
+            testNextProvince();
+        }
+
+        function clearTestData() {
+            document.getElementById('registerForm').reset();
+            const manualContainer = document.getElementById('manualTownContainer');
+            if (manualContainer) {
+                manualContainer.remove();
+            }
+            logToConsole('Formulario limpiado', 'info');
+        }
+
+        function clearConsole() {
+            document.getElementById('testConsole').innerHTML = '<div class="text-muted">Consola limpiada...</div>';
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeRegistration();
+            logToConsole('Sistema de pruebas inicializado', 'success');
+            logToConsole('Puedes usar los botones para probar las funcionalidades', 'info');
+        });
+    </script>
+</body>
+</html>

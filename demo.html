@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Sistema de Registro Arreglado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .demo-section { background: white; border-radius: 15px; padding: 2rem; margin: 1rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .step-number { background: #dc3545; color: white; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 10px; }
+        .working { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="text-center mb-4">
+            <h1 class="text-primary">🛠️ Sistema de Registro Arreglado</h1>
+            <p class="lead">Ahora el registro de pueblos/localidades funciona correctamente</p>
+        </div>
+
+        <div class="demo-section">
+            <h3><span class="step-number">1</span>Problema Solucionado</h3>
+            <div class="alert alert-success">
+                <h5>✅ Error de registro de pueblo/localidad - SOLUCIONADO</h5>
+                <p>Ahora el sistema funciona de dos formas:</p>
+                <ul>
+                    <li><strong>Selección automática:</strong> Carga los municipios de la base de datos</li>
+                    <li><strong>Entrada manual:</strong> Permite escribir el municipio si no está en la lista</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3><span class="step-number">2</span>Cómo Funciona Ahora</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>📍 Opción 1: Seleccionar de la lista</h5>
+                    <div class="card">
+                        <div class="card-body">
+                            <ol>
+                                <li>Selecciona una provincia (ej: Madrid)</li>
+                                <li>El sistema carga automáticamente los municipios</li>
+                                <li>Selecciona tu municipio de la lista</li>
+                                <li>¡Listo! El municipio se guarda correctamente</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>📝 Opción 2: Escribir manualmente</h5>
+                    <div class="card">
+                        <div class="card-body">
+                            <ol>
+                                <li>Selecciona una provincia</li>
+                                <li>Si no aparece tu municipio, selecciona "Escribir municipio manualmente"</li>
+                                <li>Escribe el nombre del municipio en el campo que aparece</li>
+                                <li>¡Listo! Tu municipio se guarda correctamente</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3><span class="step-number">3</span>Información de Pagos</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white">
+                            <h6><i class="bi bi-credit-card"></i> Cuenta Bancaria</h6>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>IBAN:</strong> ES69 1234 5678 9012 3456 7890</p>
+                            <p><strong>Titular:</strong> [Tu empresa]</p>
+                            <p><strong>Banco:</strong> [Tu banco]</p>
+                            <small class="text-muted">Configura esta cuenta con tus datos reales</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h6><i class="bi bi-cash-stack"></i> Tarifas</h6>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Coste mensual:</strong> 1€ por empresa</p>
+                            <p><strong>Métodos de pago:</strong> Transferencia, Tarjeta, PayPal</p>
+                            <p><strong>Sin permanencia:</strong> Cancela cuando quieras</p>
+                            <span class="badge bg-success">Oferta especial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section text-center">
+            <h3><span class="step-number">4</span>Demo Interactiva</h3>
+            <p>Prueba el sistema haciendo clic en el botón de registro de la página principal</p>
+            <a href="index.html" class="btn btn-danger btn-lg working">
+                <i class="bi bi-arrow-right-circle"></i> Ir a la Página Principal
+            </a>
+        </div>
+
+        <div class="demo-section">
+            <h3><span class="step-number">5</span>Mejoras Implementadas</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="bi bi-bug-fill text-success" style="font-size: 2rem;"></i>
+                        <h6>Error de Registro</h6>
+                        <p class="small">Arreglado el error que impedía seleccionar pueblos</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="bi bi-palette-fill text-primary" style="font-size: 2rem;"></i>
+                        <h6>Colores Mejorados</h6>
+                        <p class="small">Botón de registro más visible y atractivo</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="bi bi-database-fill text-info" style="font-size: 2rem;"></i>
+                        <h6>Base de Datos</h6>
+                        <p class="small">Sistema completo de municipios españoles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 mb-5">
+            <div class="alert alert-info">
+                <h5>🎯 ¿Listo para probarlo?</h5>
+                <p>Abre la página principal y haz clic en el botón de registro mejorado</p>
+                <a href="index.html" class="btn btn-primary">
+                    <i class="bi bi-rocket"></i> Probar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

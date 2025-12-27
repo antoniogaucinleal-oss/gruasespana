@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura - Grúas España</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .invoice-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .invoice-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .invoice-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .invoice-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .invoice-body {
+            padding: 40px;
+        }
+        .invoice-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .info-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .info-text {
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .invoice-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .invoice-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .invoice-table tr:last-child td {
+            border-bottom: none;
+        }
+        .invoice-total {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: right;
+        }
+        .total-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .invoice-footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+        }
+        .payment-info {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .payment-info h5 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        .btn-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        .btn-email {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+        .invoice-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .date-info {
+            text-align: right;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .invoice-info {
+                grid-template-columns: 1fr;
+            }
+            .invoice-body {
+                padding: 20px;
+            }
+            .btn-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="invoice-header">
+            <div class="invoice-logo">
+                <i class="bi bi-building"></i> GRÚAS ESPAÑA
+            </div>
+            <div class="invoice-subtitle">
+                Factura de Suscripción - Directorio de Servicios de Grúas
+            </div>
+        </div>
+
+        <div class="invoice-body">
+            <div class="date-info">
+                <div>Fecha de emisión: <span id="fechaEmision"></span></div>
+                <div>Fecha de suscripción: <span id="fechaSuscripcion"></span></div>
+            </div>
+
+            <div class="invoice-info">
+                <div class="info-section">
+                    <div class="info-title">Datos del Emisor</div>
+                    <div class="info-text"><strong>Empresa:</strong> Grúas España S.L.</div>
+                    <div class="info-text"><strong>CIF:</strong> B12345678</div>
+                    <div class="info-text"><strong>Dirección:</strong> C/ Mayor 123, 28001 Madrid</div>
+                    <div class="info-text"><strong>Teléfono:</strong> 91 123 4567</div>
+                    <div class="info-text"><strong>Email:</strong> info@gruas-espana.com</div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-title">Datos del Cliente</div>
+                    <div class="info-text"><strong>Empresa:</strong> <span id="clienteEmpresa"></span></div>
+                    <div class="info-text"><strong>Contacto:</strong> <span id="clienteContacto"></span></div>
+                    <div class="info-text"><strong>Teléfono:</strong> <span id="clienteTelefono"></span></div>
+                    <div class="info-text"><strong>Email:</strong> <span id="clienteEmail"></span></div>
+                    <div class="info-text"><strong>Provincia:</strong> <span id="clienteProvincia"></span></div>
+                    <div class="info-text"><strong>Localidad:</strong> <span id="clienteLocalidad"></span></div>
+                </div>
+            </div>
+
+            <div class="invoice-number">
+                Factura: <span id="numeroFactura"></span>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Descripción</th>
+                        <th>Periodo</th>
+                        <th>Precio Unitario</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Suscripción Plan Básico</strong></td>
+                        <td>Alta en el directorio de grúas con visibilidad básica</td>
+                        <td>Mensual</td>
+                        <td>1,00 €</td>
+                        <td>1,00 €</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="payment-info">
+                <h5><i class="bi bi-info-circle"></i> Información de Pago</h5>
+                <p><strong>Método de pago:</strong> <span id="metodoPago"></span></p>
+                <p><strong>Estado:</strong> <span id="estadoPago" class="text-success">Pago confirmado</span></p>
+                <p><strong>Próxima fecha de cargo:</strong> <span id="proximaFecha"></span></p>
+                <p class="mb-0"><strong>Nota:</strong> La suscripción se renueva automáticamente cada mes. Puede cancelarla en cualquier momento sin compromiso.</p>
+            </div>
+
+            <div class="invoice-total">
+                <div class="row">
+                    <div class="col-md-8 text-start">
+                        <h5>Resumen de Facturación</h5>
+                        <p>Base imponible: <span id="baseImponible">1,00 €</span></p>
+                        <p>IVA (21%): <span id="iva">0,21 €</span></p>
+                        <p><strong>TOTAL FACTURA: <span class="total-amount" id="totalFactura">1,21 €</span></strong></p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div style="font-size: 0.9rem; opacity: 0.9;">
+                            <p>Forma de pago: Mensual</p>
+                            <p>Condiciones: Sin permanencia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-actions">
+                <button class="btn-download" onclick="descargarPDF()">
+                    <i class="bi bi-download"></i> Descargar PDF
+                </button>
+                <button class="btn-email" onclick="enviarPorEmail()">
+                    <i class="bi bi-envelope"></i> Enviar por Email
+                </button>
+            </div>
+        </div>
+
+        <div class="invoice-footer">
+            <p><strong>Gracias por confiar en Grúas España</strong></p>
+            <p>Si tiene alguna duda sobre esta factura, no dude en contactar con nosotros:</p>
+            <p>Email: info@gruas-espana.com | Teléfono: 91 123 4567</p>
+            <p style="margin-top: 15px; font-size: 0.8rem;">
+                Esta factura ha sido generada automáticamente por el sistema de facturación de Grúas España
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/factura.js"></script>
+</body>
+</html>
